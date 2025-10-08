@@ -103,6 +103,7 @@ def connexion():
     # 1. Extraction des champs (Email et Mot de passe sont les seuls requis)
     email = data.get('email')
     password = data.get('password')
+    prenom = data.get('prenom')
     
     # 2. Validation des champs de base
     if not all([email, password]):
@@ -117,11 +118,12 @@ def connexion():
         if bcrypt.check_password_hash(user.password_hash, password):
             
             # 5. Connexion réussie
-            print(f"Connexion réussie pour l'utilisateur : {user.email}")
+            print(f"Connexion réussie pour l'utilisateur : {user.prenom}")
             return jsonify({
                 "message": "Connexion réussie",
                 "user_id": user.id,
-                "user_email": user.email
+                "user_email": user.email,
+                "user_prenom": user.prenom
             }), 200 # 200 OK
         else:
             # Mot de passe incorrect

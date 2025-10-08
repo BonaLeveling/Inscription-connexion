@@ -61,8 +61,9 @@ function Connexion() {
                  // 💡 AJOUT : Stocker les informations utilisateur pour le dashboard
                 localStorage.setItem('userEmail', data.user_email);
                 localStorage.setItem('userId', data.user_id); // On a besoin de l'ID ici!
+                localStorage.setItem('userPrenom', data.user_prenom);
                 console.log("Connexion réussie!", data);
-                alert(`Connexion réussie ! Bienvenue ${data.user_email || 'utilisateur'}.`);
+                alert(`Connexion réussie ! Bienvenue ${data.user_prenom || 'utilisateur'}.`);
                 // 🛑 Redirection vers le dashbord
                 navigate('/dashboard'); 
             } else if (response.status === 401) {
